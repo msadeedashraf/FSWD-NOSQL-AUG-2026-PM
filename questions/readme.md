@@ -22,6 +22,7 @@ Task 2
 
 Insert two more students using insertMany().
 
+```
 db.students.insertMany([
 {
         studentId: 107,
@@ -89,7 +90,7 @@ db.students.insertMany([
         isActive: true
     }
 ])
-
+```
 Section B – Basic Query Tasks
 Task 3
 
