@@ -2,16 +2,16 @@
 
 These 5 questions test core MongoDB skills:
 
-* Creating databases \& collections
+* Creating databases & collections
 * Importing JSON documents
 * Basic CRUD (Create, Read, Update, Delete)
 * Simple filters, projections, sorting, and updates
 
 All examples assume usage of `mongosh` with an Atlas or local instance.
 
-\---
+---
 
-## 📝 Question 1: Student Portal — Courses \& Enrollments
+## 📝 Question 1: Student Portal — Courses & Enrollments
 
 ### Scenario
 
@@ -19,7 +19,7 @@ A college wants to store student and course data in MongoDB. You are asked to se
 
 ### Database Name
 
-`college\_portal`
+`college_portal`
 
 ### Collections
 
@@ -31,11 +31,11 @@ A college wants to store student and course data in MongoDB. You are asked to se
 **students**
 
 ```js
-use college\_portal
+use college_portal
 
-db.students.insertMany(\[
+db.students.insertMany([
   {
-    "\_id": 1,
+    "_id": 1,
     "name": "Ali Khan",
     "age": 19,
     "program": "Computer Science",
@@ -43,7 +43,7 @@ db.students.insertMany(\[
     "city": "Toronto"
   },
   {
-    "\_id": 2,
+    "_id": 2,
     "name": "Sara Ahmed",
     "age": 21,
     "program": "Business Management",
@@ -51,7 +51,7 @@ db.students.insertMany(\[
     "city": "Mississauga"
   },
   {
-    "\_id": 3,
+    "_id": 3,
     "name": "John Lee",
     "age": 20,
     "program": "Computer Science",
@@ -59,7 +59,7 @@ db.students.insertMany(\[
     "city": "Toronto"
   },
   {
-    "\_id": 4,
+    "_id": 4,
     "name": "Maria Gomez",
     "age": 22,
     "program": "Data Science",
@@ -72,21 +72,21 @@ db.students.insertMany(\[
 **courses**
 
 ```js
-db.courses.insertMany(\[
+db.courses.insertMany([
   {
-    "\_id": "CS101",
+    "_id": "CS101",
     "title": "Intro to Programming",
     "credits": 3,
     "department": "Computer Science"
   },
   {
-    "\_id": "CS201",
+    "_id": "CS201",
     "title": "Data Structures",
     "credits": 4,
     "department": "Computer Science"
   },
   {
-    "\_id": "BUS101",
+    "_id": "BUS101",
     "title": "Principles of Marketing",
     "credits": 3,
     "department": "Business"
@@ -96,7 +96,7 @@ db.courses.insertMany(\[
 
 ### Tasks
 
-1. List all databases, then switch to `college\_portal`.
+1. List all databases, then switch to `college_portal`.
 2. Display all collections in this DB.
 3. Show all students.
 4. Find all **Computer Science** students.
@@ -107,9 +107,9 @@ db.courses.insertMany(\[
 9. Find all courses with `credits >= 3`.
 10. Delete the `courses` collection (for testing) and then reinsert it.
 
-\---
+---
 
-## 🛒 Question 2: Online Store — Products \& Orders
+## 🛒 Question 2: Online Store — Products & Orders
 
 ### Scenario
 
@@ -117,7 +117,7 @@ You are building a mini e-commerce backend to track products and customer orders
 
 ### Database Name
 
-`online\_store`
+`online_store`
 
 ### Collections
 
@@ -129,32 +129,32 @@ You are building a mini e-commerce backend to track products and customer orders
 **products**
 
 ```js
-use online\_store
+use online_store
 
-db.products.insertMany(\[
+db.products.insertMany([
   {
-    "\_id": 101,
+    "_id": 101,
     "name": "Wireless Mouse",
     "category": "Electronics",
     "price": 25.99,
     "inStock": 120
   },
   {
-    "\_id": 102,
+    "_id": 102,
     "name": "Mechanical Keyboard",
     "category": "Electronics",
     "price": 79.99,
     "inStock": 45
   },
   {
-    "\_id": 103,
+    "_id": 103,
     "name": "Water Bottle",
-    "category": "Home \& Kitchen",
+    "category": "Home & Kitchen",
     "price": 12.5,
     "inStock": 200
   },
   {
-    "\_id": 104,
+    "_id": 104,
     "name": "Notebook",
     "category": "Stationery",
     "price": 4.99,
@@ -166,34 +166,34 @@ db.products.insertMany(\[
 **orders**
 
 ```js
-db.orders.insertMany(\[
+db.orders.insertMany([
   {
-    "\_id": 1,
+    "_id": 1,
     "customerName": "Ahmad Farooq",
-    "items": \[
+    "items": [
       { "productId": 101, "qty": 2 },
       { "productId": 104, "qty": 5 }
     ],
-    "totalAmount": 2 \* 25.99 + 5 \* 4.99,
+    "totalAmount": 2 * 25.99 + 5 * 4.99,
     "status": "Pending"
   },
   {
-    "\_id": 2,
+    "_id": 2,
     "customerName": "Emily Clark",
-    "items": \[
+    "items": [
       { "productId": 102, "qty": 1 }
     ],
     "totalAmount": 79.99,
     "status": "Shipped"
   },
   {
-    "\_id": 3,
+    "_id": 3,
     "customerName": "Ali Khan",
-    "items": \[
+    "items": [
       { "productId": 103, "qty": 3 },
       { "productId": 104, "qty": 2 }
     ],
-    "totalAmount": 3 \* 12.5 + 2 \* 4.99,
+    "totalAmount": 3 * 12.5 + 2 * 4.99,
     "status": "Delivered"
   }
 ])
@@ -206,14 +206,14 @@ db.orders.insertMany(\[
 3. Find all products with `price > 20`.
 4. Insert a new product: `"USB-C Cable"` with a price and stock count.
 5. Update the stock of `"Wireless Mouse"` to reduce `inStock` by 10.
-6. Change order with `\_id: 1` status from `"Pending"` to `"Shipped"`.
+6. Change order with `_id: 1` status from `"Pending"` to `"Shipped"`.
 7. Find all orders where `status` is `"Shipped"`.
 8. Delete one product from `Stationery` category.
 9. Delete all orders with `status: "Delivered"` (simulate cleanup).
 
-\---
+---
 
-## 📚 Question 3: Library System — Books \& Members
+## 📚 Question 3: Library System — Books & Members
 
 ### Scenario
 
@@ -221,7 +221,7 @@ A local library wants to store books and member records in MongoDB.
 
 ### Database Name
 
-`city\_library`
+`city_library`
 
 ### Collections
 
@@ -233,25 +233,25 @@ A local library wants to store books and member records in MongoDB.
 **books**
 
 ```js
-use city\_library
+use city_library
 
-db.books.insertMany(\[
+db.books.insertMany([
   {
-    "\_id": "B001",
+    "_id": "B001",
     "title": "Clean Code",
     "author": "Robert C. Martin",
     "genre": "Programming",
     "availableCopies": 3
   },
   {
-    "\_id": "B002",
+    "_id": "B002",
     "title": "Atomic Habits",
     "author": "James Clear",
     "genre": "Self-help",
     "availableCopies": 5
   },
   {
-    "\_id": "B003",
+    "_id": "B003",
     "title": "1984",
     "author": "George Orwell",
     "genre": "Fiction",
@@ -263,21 +263,21 @@ db.books.insertMany(\[
 **members**
 
 ```js
-db.members.insertMany(\[
+db.members.insertMany([
   {
-    "\_id": 1,
+    "_id": 1,
     "name": "Omar Siddiqui",
     "city": "Toronto",
     "isActive": true
   },
   {
-    "\_id": 2,
+    "_id": 2,
     "name": "Lisa Wong",
     "city": "Hamilton",
     "isActive": true
   },
   {
-    "\_id": 3,
+    "_id": 3,
     "name": "Mark Brown",
     "city": "Toronto",
     "isActive": false
@@ -296,9 +296,9 @@ db.members.insertMany(\[
 7. Show only `title` and `author` for all books (projection).
 8. Drop the `members` collection and recreate it (to practice).
 
-\---
+---
 
-## 🎬 Question 4: Movie Review App — Movies \& Ratings
+## 🎬 Question 4: Movie Review App — Movies & Ratings
 
 ### Scenario
 
@@ -306,7 +306,7 @@ You are designing a simple movie review backend for a web app.
 
 ### Database Name
 
-`movie\_review\_app`
+`movie_review_app`
 
 ### Collections
 
@@ -318,28 +318,28 @@ You are designing a simple movie review backend for a web app.
 **movies**
 
 ```js
-use movie\_review\_app
+use movie_review_app
 
-db.movies.insertMany(\[
+db.movies.insertMany([
   {
-    "\_id": 1001,
+    "_id": 1001,
     "title": "Inception",
     "year": 2010,
-    "genre": \["Sci-Fi", "Thriller"],
+    "genre": ["Sci-Fi", "Thriller"],
     "rating": 8.8
   },
   {
-    "\_id": 1002,
+    "_id": 1002,
     "title": "The Dark Knight",
     "year": 2008,
-    "genre": \["Action", "Crime"],
+    "genre": ["Action", "Crime"],
     "rating": 9.0
   },
   {
-    "\_id": 1003,
+    "_id": 1003,
     "title": "Interstellar",
     "year": 2014,
-    "genre": \["Sci-Fi", "Drama"],
+    "genre": ["Sci-Fi", "Drama"],
     "rating": 8.6
   }
 ])
@@ -348,23 +348,23 @@ db.movies.insertMany(\[
 **reviews**
 
 ```js
-db.reviews.insertMany(\[
+db.reviews.insertMany([
   {
-    "\_id": 1,
+    "_id": 1,
     "movieId": 1001,
     "user": "Ali",
     "comment": "Mind-blowing visuals and story!",
     "stars": 5
   },
   {
-    "\_id": 2,
+    "_id": 2,
     "movieId": 1002,
     "user": "Sara",
     "comment": "Best superhero movie ever.",
     "stars": 5
   },
   {
-    "\_id": 3,
+    "_id": 3,
     "movieId": 1003,
     "user": "John",
     "comment": "Emotional and visually stunning.",
@@ -383,9 +383,9 @@ db.reviews.insertMany(\[
 6. Delete all reviews with `stars` less than 3 (simulate spam cleanup).
 7. Update a movie’s `rating` based on average of its reviews (calculate manually for now).
 
-\---
+---
 
-## ✈️ Question 5: Travel Planner — Trips \& Bookings
+## ✈️ Question 5: Travel Planner — Trips & Bookings
 
 ### Scenario
 
@@ -393,7 +393,7 @@ A startup is building a travel planner. You need to store trips and user booking
 
 ### Database Name
 
-`travel\_planner`
+`travel_planner`
 
 ### Collections
 
@@ -405,25 +405,25 @@ A startup is building a travel planner. You need to store trips and user booking
 **trips**
 
 ```js
-use travel\_planner
+use travel_planner
 
-db.trips.insertMany(\[
+db.trips.insertMany([
   {
-    "\_id": "T001",
+    "_id": "T001",
     "destination": "Dubai",
     "days": 7,
     "pricePerPerson": 950,
     "season": "Winter"
   },
   {
-    "\_id": "T002",
+    "_id": "T002",
     "destination": "Istanbul",
     "days": 5,
     "pricePerPerson": 700,
     "season": "Spring"
   },
   {
-    "\_id": "T003",
+    "_id": "T003",
     "destination": "Paris",
     "days": 6,
     "pricePerPerson": 1200,
@@ -435,25 +435,25 @@ db.trips.insertMany(\[
 **bookings**
 
 ```js
-db.bookings.insertMany(\[
+db.bookings.insertMany([
   {
-    "\_id": 1,
+    "_id": 1,
     "customerName": "Sana Khan",
     "tripId": "T001",
     "persons": 2,
-    "totalCost": 2 \* 950,
+    "totalCost": 2 * 950,
     "status": "Confirmed"
   },
   {
-    "\_id": 2,
+    "_id": 2,
     "customerName": "Ahmed Ali",
     "tripId": "T002",
     "persons": 3,
-    "totalCost": 3 \* 700,
+    "totalCost": 3 * 700,
     "status": "Pending"
   },
   {
-    "\_id": 3,
+    "_id": 3,
     "customerName": "David Miller",
     "tripId": "T003",
     "persons": 1,
@@ -468,10 +468,10 @@ db.bookings.insertMany(\[
 1. Find all trips with `pricePerPerson < 1000`.
 2. Find all bookings with `status: "Confirmed"`.
 3. Insert a new trip and a booking for that trip.
-4. Update booking `\_id: 2` to change `status` from `"Pending"` to `"Confirmed"`.
+4. Update booking `_id: 2` to change `status` from `"Pending"` to `"Confirmed"`.
 5. Increase the `pricePerPerson` for `"Paris"` trip by 100.
 6. Delete all bookings with `status: "Cancelled"`.
 7. Delete one specific trip (e.g., `"T002"`) and then check how many bookings still reference it (data consistency awareness).
 
-\---
+---
 
